@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ==================== PHIẾU THU ==================== -->
+<th:block th:fragment="phieuThuTable">
+    <div id="tblPhieuThu">
+        <table class="table table-hover table-bordered align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th style="width:90px">Mã</th>
+                <th>Khách hàng</th>
+                <th>Người tạo</th>
+                <th class="text-end" style="width:150px">Số tiền</th>
+                <th style="width:135px">Ngày lập</th>
+                <th style="width:120px">Hình thức</th>
+                <th style="width:120px">Trạng thái</th>
+                <th>Nội dung</th>
+                <th class="text-center" style="width:100px">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rows}">
+                <td th:text="${r.maPhieu}">PT0001</td>
+                <td th:text="${r.tenKhachHang}">Nguyễn Văn A</td>
+                <td th:text="${r.tenNguoiTao}">Lễ tân</td>
+                <td class="text-end" th:text="${r.soTienFmt}">1.000.000</td>
+                <td th:text="${r.ngayLapFmt}">01/01/2025 08:00</td>
+                <td th:text="${r.hinhThucTT}">Tiền mặt</td>
+                <td><span class="badge bg-primary" th:text="${r.trangThai}">Hoàn thành</span></td>
+                <td th:text="${r.noiDung}">Ghi chú</td>
+                <td class="text-center">
+                    <div class="btn-group btn-group-sm">
+                        <!-- Mở modal sau khi nạp form -->
+                        <button class="btn btn-outline-primary"
+                                th:hx-get="@{'/payments/modal/phieu-thu/' + ${r.id} + '/edit'}"
+                                hx-target="#modal .modal-content"
+                                hx-on="htmx:afterOnLoad: bootstrap.Modal.getOrCreateInstance(document.getElementById('modal')).show()"
+                                title="Sửa">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-outline-danger"
+                                th:hx-delete="@{'/payments/act/phieu-thu/' + ${r.id}}"
+                                hx-target="#tblPhieuThu" hx-swap="outerHTML" title="Xóa"
+                                hx-confirm="Xóa phiếu thu này?">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+
+<!-- ==================== PHIẾU CHI ==================== -->
+<th:block th:fragment="phieuChiTable">
+    <div id="tblPhieuChi">
+        <table class="table table-hover table-bordered align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th style="width:90px">Mã</th>
+                <th>Người tạo</th>
+                <th>Khoản chi</th>
+                <th class="text-end" style="width:150px">Số tiền</th>
+                <th style="width:135px">Ngày lập</th>
+                <th>Ghi chú</th>
+                <th class="text-center" style="width:100px">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rows}">
+                <td th:text="${r.maPhieu}">PC0001</td>
+                <td th:text="${r.tenNguoiTao}">Nhân sự</td>
+                <td th:text="${r.tenKhoanChi}">Mua VT</td>
+                <td class="text-end" th:text="${r.soTienFmt}">500.000</td>
+                <td th:text="${r.ngayLapFmt}">01/01/2025 08:00</td>
+                <td th:text="${r.ghiChu}"></td>
+                <td class="text-center">
+                    <div class="btn-group btn-group-sm">
+                        <!-- Sửa -->
+                        <button class="btn btn-outline-primary"
+                                th:hx-get="@{'/payments/modal/phieu-chi/' + ${r.id} + '/edit'}"
+                                hx-target="#modal .modal-content"
+                                hx-on="htmx:afterOnLoad: bootstrap.Modal.getOrCreateInstance(document.getElementById('modal')).show()"
+                                title="Sửa">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <!-- Xóa -->
+                        <button class="btn btn-outline-danger"
+                                th:hx-delete="@{'/payments/act/phieu-chi/' + ${r.id}}"
+                                hx-target="#tblPhieuChi" hx-swap="outerHTML" title="Xóa"
+                                hx-confirm="Xóa phiếu chi này?">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+
+<!-- ==================== PHÂN BỔ ==================== -->
+<th:block th:fragment="phanBoTable">
+    <div id="tblPhanBo">
+        <table class="table table-hover table-bordered align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th style="width:90px">Mã PT</th>
+                <th>Khách hàng</th>
+                <th>Điều trị</th>
+                <th class="text-end" style="width:150px">Số tiền PB</th>
+                <th class="text-center" style="width:100px">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${rows}">
+                <td th:text="${r.maPhieu}">PT0001</td>
+                <td th:text="${r.tenKhachHang}">Nguyễn Văn A</td>
+                <td th:text="${r.moTaDieuTri}">Mô tả</td>
+                <td class="text-end" th:text="${r.soTienFmt}">500.000</td>
+                <td class="text-center">
+                    <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary"
+                                th:hx-get="@{'/payments/modal/phan-bo/' + ${r.idPhieuThu} + '/' + ${r.idDieuTri} + '/edit'}"
+                                hx-target="#modal .modal-content"
+                                hx-on="htmx:afterOnLoad: bootstrap.Modal.getOrCreateInstance(document.getElementById('modal')).show()"
+                                title="Sửa">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-outline-danger"
+                                th:hx-delete="@{'/payments/act/phan-bo/' + ${r.idPhieuThu} + '/' + ${r.idDieuTri}}"
+                                hx-target="#tblPhanBo" hx-swap="outerHTML" title="Xóa"
+                                hx-confirm="Xóa phân bổ này?">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+
+<!-- ==================== FORMS ==================== -->
+<th:block th:fragment="phieuThuForm">
+    <form hx-post="/payments/act/phieu-thu"
+          hx-target="#tblPhieuThu" hx-swap="outerHTML"
+          class="p-3 needs-validation" novalidate>
+        <input type="hidden" name="idPhieuThu" th:value="${pt.idPhieuThu}">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Mã phiếu</label>
+                <input class="form-control" name="maPhieu" th:value="${pt.maPhieu}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Khách hàng</label>
+                <select class="form-select" name="khachHang.idKhachHang" required>
+                    <option th:each="k:${khachHangs}" th:value="${k.idKhachHang}" th:text="${k.hoTen}"
+                            th:selected="${pt.khachHang != null and pt.khachHang.idKhachHang == k.idKhachHang}">KH</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Người tạo</label>
+                <select class="form-select" name="nguoiTao.idNhanSu" required>
+                    <option th:each="n:${nhanSus}" th:value="${n.idNhanSu}" th:text="${n.hoTen}"
+                            th:selected="${pt.nguoiTao != null and pt.nguoiTao.idNhanSu == n.idNhanSu}">NS</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Số tiền</label>
+                <input type="number" class="form-control" name="soTien" th:value="${pt.soTien}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Hình thức</label>
+                <select class="form-select" name="hinhThucTT" th:value="${pt.hinhThucTT}">
+                    <option>Tiền mặt</option><option>Chuyển khoản</option><option>Thẻ</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-select" name="trangThai" th:value="${pt.trangThai}">
+                    <option>Hoàn thành</option><option>Đã hủy</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Nội dung</label>
+                <textarea class="form-control" rows="2" name="noiDung" th:text="${pt.noiDung}"></textarea>
+            </div>
+        </div>
+        <div class="text-end mt-3">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Lưu</button>
+        </div>
+    </form>
+</th:block>
+
+<th:block th:fragment="phieuChiForm">
+    <form hx-post="/payments/act/phieu-chi"
+          hx-target="#tblPhieuChi" hx-swap="outerHTML"
+          class="p-3">
+        <input type="hidden" name="idPhieuChi" th:value="${pc.idPhieuChi}">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Mã phiếu</label>
+                <input class="form-control" name="maPhieu" th:value="${pc.maPhieu}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Người tạo</label>
+                <select class="form-select" name="nguoiTao.idNhanSu" required>
+                    <option th:each="n:${nhanSus}" th:value="${n.idNhanSu}" th:text="${n.hoTen}"
+                            th:selected="${pc.nguoiTao != null and pc.nguoiTao.idNhanSu == n.idNhanSu}">NS</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Khoản chi</label>
+                <input class="form-control" name="tenKhoanChi" th:value="${pc.tenKhoanChi}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Số tiền</label>
+                <input type="number" class="form-control" name="soTien" th:value="${pc.soTien}" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Ngày lập</label>
+                <input type="datetime-local" class="form-control" name="ngayLap"
+                       th:value="${pc.ngayLap != null ? #temporals.format(pc.ngayLap,'yyyy-MM-dd''T''HH:mm') : ''}">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Ghi chú</label>
+                <textarea class="form-control" rows="2" name="ghiChu" th:text="${pc.ghiChu}"></textarea>
+            </div>
+        </div>
+        <div class="text-end mt-3">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Lưu</button>
+        </div>
+    </form>
+</th:block>
+
+<th:block th:fragment="phanBoForm">
+    <form hx-post="/payments/act/phan-bo"
+          hx-target="#tblPhanBo" hx-swap="outerHTML"
+          class="p-3">
+        <!-- Nếu sửa: disable khóa chọn, đẩy id qua hidden -->
+        <th:block th:if="${pb != null and pb.id != null}">
+            <input type="hidden" name="idPhieuThu" th:value="${pb.phieuThu.idPhieuThu}">
+            <input type="hidden" name="idDieuTri" th:value="${pb.dieuTri.idDieuTri}">
+        </th:block>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Phiếu thu</label>
+                <select class="form-select" name="idPhieuThu"
+                        th:disabled="${pb != null and pb.id != null}" required>
+                    <option th:each="p:${ptList}" th:value="${p.idPhieuThu}"
+                            th:selected="${pb != null and pb.phieuThu != null and pb.phieuThu.idPhieuThu == p.idPhieuThu}"
+                            th:text="${p.maPhieu + ' - ' + p.khachHang.hoTen}">PT</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Điều trị</label>
+                <select class="form-select" name="idDieuTri"
+                        th:disabled="${pb != null and pb.id != null}" required>
+                    <option th:each="d:${dtList}" th:value="${d.idDieuTri}"
+                            th:selected="${pb != null and pb.dieuTri != null and pb.dieuTri.idDieuTri == d.idDieuTri}"
+                            th:text="${'#' + d.idDieuTri + ' - ' + d.dichVu.tenDichVu + ' - ' + d.khachHang.hoTen}">ĐT</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Số tiền phân bổ</label>
+                <input type="number" class="form-control" name="soTienPhanBo"
+                       th:value="${pb != null ? pb.soTienPhanBo : null}" required>
+            </div>
+        </div>
+        <div class="text-end mt-3">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Lưu</button>
+        </div>
+    </form>
+</th:block>
+
+</body>
+</html>

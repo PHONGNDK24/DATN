@@ -1,0 +1,78 @@
+<!-- shell.html hoặc file layout gốc của bạn (đang chạy iframe) -->
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Phòng khám nha khoa – Hệ thống</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link th:href="@{/css/app.css}" rel="stylesheet">
+</head>
+<body>
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Nha Khoa</div>
+        <nav class="menu">
+            <a href="#" class="menu-item active" data-route="/khach-hang"><span>Khách hàng</span></a>
+            <a href="#" class="menu-item" data-route="/lich-hen"><span>Lịch hẹn</span></a>
+            <a href="#" class="menu-item" data-route="/dieu-tri"><span>Khám & Điều trị</span></a>
+            <a href="#" class="menu-item" data-route="/don-thuoc"><span>Đơn thuốc</span></a>
+            <a href="#" class="menu-item" data-route="/payments"><span>Thanh toán</span></a>
+            <a href="#" class="menu-item" data-route="/bao-cao"><span>Báo cáo</span></a>
+        </nav>
+    </aside>
+
+    <!-- Vùng nội dung -->
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-title" id="topbar-title">Khách hàng</div>
+            <div class="topbar-actions"></div>
+        </header>
+
+        <section class="content">
+            <iframe id="content-frame" title="content" src="/khach-hang" frameborder="0"></iframe>
+        </section>
+    </main>
+</div>
+
+<script>
+    const frame = document.getElementById('content-frame');
+    const title = document.getElementById('topbar-title');
+    const items = document.querySelectorAll('.menu-item');
+
+    const titles = {
+        "/khach-hang": "Khách hàng",
+        "/lich-hen": "Lịch hẹn",
+        "/dieu-tri": "Khám & Điều trị",
+        "/don-thuoc": "Đơn thuốc",
+        "/payments": "Thanh toán",        // 👈 SỬA Ở ĐÂY
+        "/bao-cao": "Báo cáo"
+    };
+
+    const saved = localStorage.getItem('app:lastRoute');
+    if (saved) {
+        frame.src = saved;
+        title.textContent = titles[saved] || "Hệ thống";
+        items.forEach(i => i.classList.toggle('active', i.getAttribute('data-route') === saved));
+    }
+
+    items.forEach(a => {
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            const route = a.getAttribute('data-route');
+            frame.src = route;
+            title.textContent = titles[route] || "Hệ thống";
+            items.forEach(i => i.classList.remove('active'));
+            a.classList.add('active');
+            localStorage.setItem('app:lastRoute', route);
+        });
+    });
+
+    const resize = () => {
+        frame.style.height = (window.innerHeight - document.querySelector('.topbar').offsetHeight) + 'px';
+    }
+    window.addEventListener('resize', resize);
+    window.addEventListener('load', resize);
+</script>
+</body>
+</html>

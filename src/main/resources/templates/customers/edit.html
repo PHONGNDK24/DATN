@@ -1,0 +1,80 @@
+<!-- src/main/resources/templates/customers/edit.html -->
+<div th:fragment="modalForm" xmlns:th="http://www.thymeleaf.org" lang="vi">
+  <form th:action="@{|/khach-hang/${id}|}" method="post">
+    <input type="hidden" name="_method" value="put"/>
+
+    <div class="form-grid">
+      <div>
+        <label>Họ tên *</label>
+        <input type="text" name="hoTen" required th:value="${req.hoTen}"/>
+      </div>
+
+      <div>
+        <label>SĐT *</label>
+        <input type="text" name="soDienThoai" required maxlength="15" th:value="${req.soDienThoai}"/>
+      </div>
+
+      <div>
+        <label>Giới tính</label>
+        <select name="gioiTinh">
+          <option value="">-- Chọn --</option>
+          <option value="Nam"  th:selected="${req.gioiTinh == 'Nam'}">Nam</option>
+          <option value="Nữ"   th:selected="${req.gioiTinh == 'Nữ'}">Nữ</option>
+          <option value="Khác" th:selected="${req.gioiTinh == 'Khác'}">Khác</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Ngày sinh</label>
+        <input type="date" name="ngaySinh"
+               th:value="${req.ngaySinh != null ? #temporals.format(req.ngaySinh,'yyyy-MM-dd') : ''}"/>
+      </div>
+
+      <div class="span-2">
+        <label>Địa chỉ</label>
+        <input type="text" name="diaChi" th:value="${req.diaChi}"/>
+      </div>
+
+      <div>
+        <label>Nghề nghiệp</label>
+        <input type="text" name="ngheNghiep" th:value="${req.ngheNghiep}"/>
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input type="email" name="email" th:value="${req.email}"/>
+      </div>
+
+      <div>
+        <label>CCCD</label>
+        <input type="text" name="cccd" th:value="${req.cccd}"/>
+      </div>
+
+      <div>
+        <label>Nhân sự phụ trách</label>
+        <select name="idNhanSuPhuTrach">
+          <option value="">-- Không chọn --</option>
+          <option th:each="ns : ${nhanSuList}"
+                  th:value="${ns.id}"
+                  th:text="${ns.hoTen}"
+                  th:selected="${req.idNhanSuPhuTrach != null and req.idNhanSuPhuTrach == ns.id}">
+          </option>
+        </select>
+      </div>
+
+      <div class="span-2">
+        <label>Tiền sử bệnh</label>
+        <textarea name="tienSuBenh" rows="3" th:text="${req.tienSuBenh}"></textarea>
+      </div>
+
+      <div class="span-2">
+        <label>Ghi chú chung</label>
+        <textarea name="ghiChuChung" rows="3" th:text="${req.ghiChuChung}"></textarea>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="submit" class="btn btn--primary">Cập nhật</button>
+    </div>
+  </form>
+</div>
